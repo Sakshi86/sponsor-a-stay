@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sponsor-a-Stay</title>
+<meta name="claude:search" content="Sponsor-a-Stay is a fundraising prototype for pet shelters. A small machine-learning model running in the browser predicts how long each dog or cat will wait for a home, and donors sponsor a month of food and vet care, starting with the pets likely to wait longest. It has a pet list, appeal pages with a test-mode checkout, an add-a-pet form with voice notes, and a shelter dashboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffdf7,#17130d);--ink:light-dark(#1f1a14,#f6efe2);--soft:light-dark(#6b6155,#c2b8a8);--sun:#ffc93c;--sunink:#241a05;--panel:light-dark(#fff,#221c14);--line:light-dark(#eadfca,#3a3125);--accent:light-dark(#b0124f,#ff6fa3);--ok:light-dark(#1d6b46,#7fd6a6);--warn:light-dark(#8a4b00,#ffb35c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,"Nunito Sans",sans-serif;font-weight:600;line-height:1.05;margin:.2em 0 .4em}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(28px,4vw,40px)}h3{font-size:22px;margin-top:1.6em}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+header{background:var(--sun);color:var(--sunink)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding-block:12px}
+.logo{font:600 24px Fredoka,sans-serif;text-decoration:none;margin-inline-end:auto}
+nav{display:flex;flex-wrap:wrap;gap:4px}
+nav a{text-decoration:none;font-weight:700;padding:10px 14px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+nav a.on,nav a:hover{background:var(--sunink);color:var(--sun)}
+.hero{background:var(--sun);color:var(--sunink);padding:28px 0 36px}
+.hero p{font-size:18px;max-width:62ch}
+.figs{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.figs div{background:rgba(255,255,255,.55);border-radius:16px;padding:12px 18px;font-weight:700;min-width:150px}
+.figs strong{display:block;font:600 34px Fredoka,sans-serif}
+.figs.dark div{background:var(--panel);border:1px solid var(--line);color:var(--ink)}
+.note,.meta{color:var(--soft);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin:16px 0 48px}
+.card{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px;text-decoration:none}
+.card:hover,.card:focus-visible{border-color:var(--accent);outline:none}
+.card h3{margin:0;font-size:24px}.card p{margin:.15em 0}
+.wait b{color:var(--accent)}.ask{font-weight:700}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;margin-top:6px;border:1px solid currentColor}
+.tag.ok{color:var(--ok)}.tag.warn{color:var(--warn)}
+.face{display:flex;align-items:flex-start;justify-content:center}
+.pet{padding-block:20px 48px}.back{display:inline-block;margin-bottom:8px;font-weight:700}
+.petgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:28px;align-items:start}
+.face.big{background:var(--sun);border-radius:28px;padding:30px}
+.story{font-size:17px;max-width:65ch}
+.askbox{background:var(--panel);border:2px solid var(--accent);border-radius:22px;padding:18px 20px;margin-top:16px}
+.askbox .big{font-size:20px;margin-top:0}.askbox b{color:var(--accent)}
+.opts{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+button,.opt{font:inherit;font-weight:700;border-radius:14px;border:2px solid var(--accent);background:transparent;color:var(--ink);padding:10px 16px;min-height:44px;cursor:pointer}
+.opt small{display:block;font-weight:400;color:var(--soft)}
+.opt:hover,button.primary{background:var(--accent);color:#fff}
+.opt:hover small{color:#fff}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button.small{padding:6px 12px;min-height:36px;font-size:14px}button.danger{border-color:#c0392b;color:#c0392b}
+.bars{display:grid;gap:6px;max-width:720px;margin:10px 0}
+.bar{display:grid;grid-template-columns:130px minmax(0,1fr) 44px;align-items:center;gap:10px;font-size:14px}
+.bar b{display:block;height:14px;border-radius:7px;background:var(--accent)}.bar em{font-style:normal;text-align:end}
+.add{padding-block:20px 48px}
+.addgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:start}
+#preview{position:sticky;top:16px;margin-top:0}
+form{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px}
+label{display:grid;gap:4px;font-weight:700;font-size:14px}
+input,select,textarea{font:16px "Nunito Sans",sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);min-height:44px;width:100%}
+.voice{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.voice select{width:auto}
+.dash{padding-block:20px 48px}
+table{border-collapse:collapse;width:100%;background:var(--panel);border-radius:14px}
+th,td{text-align:start;padding:10px 12px;border-bottom:1px solid var(--line)}
+td input{max-width:110px}
+.log{padding-inline-start:20px}.safe{background:var(--panel);border-inline-start:4px solid var(--ok);padding:12px 16px;border-radius:8px;margin-top:24px}
+.confirm{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#checkout{position:fixed;inset:0;background:rgba(0,0,0,.5);display:grid;place-items:center;padding:16px;z-index:10}
+#checkout[hidden]{display:none}
+.dlg{background:var(--panel);color:var(--ink);border-radius:22px;padding:22px;max-width:460px;width:100%}
+.dlg .amt{font:600 40px Fredoka,sans-serif;color:var(--accent);margin:.1em 0}
+.test{background:var(--sun);color:var(--sunink);border-radius:10px;padding:8px 12px;font-weight:700;font-size:14px}
+.share{background:var(--bg);border:1px dashed var(--line);border-radius:12px;padding:12px}
+footer{border-top:1px solid var(--line);padding:18px 0 28px;color:var(--soft);font-size:14px}
+pre,.scroll{overflow-x:auto}
+@media(max-width:760px){.petgrid,.addgrid{grid-template-columns:minmax(0,1fr)}#preview{position:static}.face.big svg{width:150px;height:150px}.bar{grid-template-columns:100px minmax(0,1fr) 40px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="#pets">Sponsor-a-Stay</a>
+<nav><a href="#pets">Pets</a><a href="#add">Add a pet</a><a href="#dashboard">Shelter dashboard</a><a href="#model">How it works</a></nav></div></header>
+<main id="main"><section class="hero"><div class="wrap"><h1>Sponsor a stay for the pets who will wait longest</h1><p>Loading the model…</p></div></section></main>
+<div id="checkout" hidden role="dialog" aria-modal="true" aria-labelledby="co-title"><div class="dlg">
+  <div id="co-body"><h2 id="co-title">Sponsor</h2><p class="amt" id="co-amount"></p>
+    <p class="test">Test mode: this is a simulated checkout and no money moves.</p>
+    <label>Name to show the shelter (optional)<input id="co-name" maxlength="40" placeholder="Anonymous"></label>
+    <p id="co-msg" class="meta" role="status"></p>
+    <div class="opts"><button class="primary" id="co-confirm">Confirm test sponsorship</button><button id="co-cancel">Cancel</button></div></div>
+  <div id="co-done" hidden><h2>Thank you</h2><p>Your sponsorship is recorded on the shelter dashboard.</p>
+    <p class="share" id="co-share"></p><div class="opts"><button id="co-copy">Copy share text</button><button class="primary" id="co-close">Done</button></div><p id="co-copied" class="meta" role="status"></p></div>
+</div></div>
+<footer><div class="wrap">Prototype for the PetFinder.my AI Fur Good hackathon. Demo pets are made up and payments are simulated. The model runs on your device, and nothing you enter leaves this browser.</div></footer>
+<script src="features.js"></script>
+<script src="model.js"></script>
+<script src="pets.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>

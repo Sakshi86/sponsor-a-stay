@@ -1,0 +1,162 @@
+{
+ "data": "petfinder-mini sample (TensorFlow tutorial copy of Adoption Prediction)",
+ "rows": 11537,
+ "grouped_validation": false,
+ "results": [
+  {
+   "model": "Majority class",
+   "qwk_argmax": 0.0,
+   "qwk_tuned": 0.0,
+   "logloss": 1.47
+  },
+  {
+   "model": "Logistic regression",
+   "qwk_argmax": 0.2454,
+   "qwk_tuned": 0.2909,
+   "logloss": 1.4036
+  },
+  {
+   "model": "LightGBM",
+   "qwk_argmax": 0.346,
+   "qwk_tuned": 0.401,
+   "logloss": 1.3336
+  }
+ ],
+ "thresholds": [
+  1.6839176405506537,
+  2.1121982022952257,
+  2.4878497786161473,
+  2.8281157185189154
+ ],
+ "n_trees": 790,
+ "model_kb": 303.1,
+ "ranking_bands": [
+  {
+   "band": "shortest 20%",
+   "actual_months": 0.886,
+   "not_adopted_100d": 0.066
+  },
+  {
+   "band": "20-40%",
+   "actual_months": 1.313,
+   "not_adopted_100d": 0.136
+  },
+  {
+   "band": "40-60%",
+   "actual_months": 1.567,
+   "not_adopted_100d": 0.207
+  },
+  {
+   "band": "60-80%",
+   "actual_months": 2.031,
+   "not_adopted_100d": 0.351
+  },
+  {
+   "band": "longest 20%",
+   "actual_months": 2.771,
+   "not_adopted_100d": 0.575
+  }
+ ],
+ "sim_plain_rm": 230,
+ "sim_sponsor_rm": 1966,
+ "abuse_precision": 0.968,
+ "abuse_recall": 1.0,
+ "error_slices": [
+  {
+   "slice": "Type",
+   "value": "Cat",
+   "n": 4936,
+   "qwk": 0.357,
+   "exact_acc": 0.332,
+   "within_1": 0.75
+  },
+  {
+   "slice": "Type",
+   "value": "Dog",
+   "n": 6601,
+   "qwk": 0.418,
+   "exact_acc": 0.391,
+   "within_1": 0.799
+  },
+  {
+   "slice": "age_band",
+   "value": "0-3 mo",
+   "n": 5515,
+   "qwk": 0.302,
+   "exact_acc": 0.35,
+   "within_1": 0.795
+  },
+  {
+   "slice": "age_band",
+   "value": "4-12 mo",
+   "n": 3589,
+   "qwk": 0.32,
+   "exact_acc": 0.37,
+   "within_1": 0.766
+  },
+  {
+   "slice": "age_band",
+   "value": "1-3 yr",
+   "n": 1566,
+   "qwk": 0.36,
+   "exact_acc": 0.404,
+   "within_1": 0.751
+  },
+  {
+   "slice": "age_band",
+   "value": "3 yr+",
+   "n": 867,
+   "qwk": 0.339,
+   "exact_acc": 0.379,
+   "within_1": 0.77
+  },
+  {
+   "slice": "photos",
+   "value": "0",
+   "n": 235,
+   "qwk": 0.243,
+   "exact_acc": 0.426,
+   "within_1": 0.698
+  },
+  {
+   "slice": "photos",
+   "value": "1-2",
+   "n": 4698,
+   "qwk": 0.391,
+   "exact_acc": 0.378,
+   "within_1": 0.771
+  },
+  {
+   "slice": "photos",
+   "value": "3-5",
+   "n": 4899,
+   "qwk": 0.402,
+   "exact_acc": 0.35,
+   "within_1": 0.768
+  },
+  {
+   "slice": "photos",
+   "value": "6+",
+   "n": 1705,
+   "qwk": 0.385,
+   "exact_acc": 0.37,
+   "within_1": 0.84
+  },
+  {
+   "slice": "fee",
+   "value": "free",
+   "n": 9572,
+   "qwk": 0.397,
+   "exact_acc": 0.365,
+   "within_1": 0.78
+  },
+  {
+   "slice": "fee",
+   "value": "paid",
+   "n": 1965,
+   "qwk": 0.418,
+   "exact_acc": 0.367,
+   "within_1": 0.769
+  }
+ ]
+}
