@@ -47,8 +47,17 @@ YNU = {1: "Yes", 2: "No", 3: "Not Sure"}
 HEALTH_NAMES = {1: "Healthy", 2: "Minor Injury", 3: "Serious Injury", 0: "Not Specified"}
 
 
+def _shallow(pattern_name, depth=3):
+    # Look only a few folders deep: the competition data holds ~200k image and JSON files,
+    # and a fully recursive search over them takes many minutes on Kaggle.
+    hits = []
+    for d in range(depth + 1):
+        hits += glob.glob("/kaggle/input/" + "*/" * d + pattern_name)
+    return hits
+
+
 def find_full_data():
-    for path in glob.glob("/kaggle/input/**/train.csv", recursive=True):
+    for path in _shallow("train.csv"):
         try:
             head = pd.read_csv(path, nrows=5)
         except Exception:
@@ -62,8 +71,7 @@ def load_full(path):
     raw = pd.read_csv(path)
     root = os.path.dirname(os.path.dirname(path))
     breeds = None
-    for p in glob.glob(os.path.join(root, "**", "breed_labels.csv"), recursive=True) + \
-             glob.glob("/kaggle/input/**/breed_labels.csv", recursive=True):
+    for p in glob.glob(os.path.join(root, "breed_labels.csv")) + _shallow("breed_labels.csv"):
         breeds = pd.read_csv(p)
         break
     breed_map = dict(zip(breeds.BreedID, breeds.BreedName)) if breeds is not None else {}

@@ -10,7 +10,10 @@ This repo holds no competition data. The model is trained on the
 add that competition as an input to the notebook there. Off Kaggle the notebook downloads TensorFlow's public
 `petfinder-mini` sample at run time. The parity cases in `notebook/output/parity_cases.json` are made-up pets.
 
-The metrics in `summary.json` and the shipped `model.json` come from a run on the `petfinder-mini` sample.
+The shipped `model.json` and the metrics in `summary.json` come from the full run in the public Kaggle notebook,
+[Sponsor-a-Stay](https://www.kaggle.com/code/sakshikaggle/sponsor-a-stay): 11,565 single-pet listings, five folds
+grouped by rescuer, 425 trees. Tuned QWK is 0.368 for LightGBM against 0.279 for logistic regression.
+The copy of the notebook here has its outputs cleared; the Kaggle page shows the full-data outputs.
 
 ## Folders
 - `notebook/sponsor_a_stay.ipynb` – the public Kaggle notebook (train, validate, error analysis, export, simulation, cost sheet).
