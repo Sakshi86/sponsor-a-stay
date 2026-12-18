@@ -37,4 +37,4 @@ Copy `/kaggle/working/model.json` over `app/model.json`, then run the parity tes
     node tests/parity.test.js "$PWD/app" /tmp/cases.json
 
 ## Licence
-Winners must release code under MIT or Apache 2.0 and docs under CC BY 4.0. Add a LICENSE file with your name before making the repo public.
+The code is released under the [MIT License](LICENSE).
